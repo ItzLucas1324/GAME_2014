@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Unity.Cinemachine;
 
 public class PlayerController : MonoBehaviour
 {
@@ -27,6 +28,7 @@ public class PlayerController : MonoBehaviour
     Animator an;
     GameManager gameManager;
     ForceScript forceScript;
+    CinemachineImpulseSource impulseSource;
     ContactFilter2D groundFilter;
 
     void Start()
@@ -35,6 +37,7 @@ public class PlayerController : MonoBehaviour
         an = GetComponent<Animator>();
         gameManager = FindAnyObjectByType<GameManager>();
         forceScript = forceHitBox.GetComponent<ForceScript>();
+        impulseSource = GetComponent<CinemachineImpulseSource>();
 
         scoreText.text = "Score: " + score;
 
@@ -441,6 +444,7 @@ public class PlayerController : MonoBehaviour
 
         currentHealth -= amount;
         healthBar.value = currentHealth;
+        impulseSource.GenerateImpulse();
 
         if (currentHealth <= 0)
         {
