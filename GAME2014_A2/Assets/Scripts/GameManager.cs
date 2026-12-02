@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,6 +9,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject gameUI, gameOverParent, levelCompleteParent;
     [SerializeField] Transform victoryPoint, exitDoor;
     [SerializeField] Collider2D enemyZone;
+    [SerializeField] TMP_Text scoreText, loseScoreText;
     [SerializeField] float victoryTriggerDistance = 0.5f, victoryPauseTime, victoryAnimTime = 1.5f;
     PlayerController player;
     GeneratorOneScript generator;
@@ -89,12 +91,14 @@ public class GameManager : MonoBehaviour
     private void LevelComplete()
     {
         gameUI.SetActive(false);
+        scoreText.text = "Final Score: " + player.score;
         levelCompleteParent.SetActive(true);
     }
 
     public void GameOver()
     {
         gameUI.SetActive(false);
+        loseScoreText.text = "Final Score: " + player.score;
         gameOverParent.SetActive(true);
     }
 

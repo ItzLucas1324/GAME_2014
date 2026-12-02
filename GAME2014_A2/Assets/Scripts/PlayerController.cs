@@ -19,11 +19,10 @@ public class PlayerController : MonoBehaviour
     private bool jumpPressed = false, attackPressed = false, airAttackPressed = false, isGrounded, isSprinting = false, blockHeld = false, 
         forceHeld = false, isUsingForce = false, isBackFlipping = false, controlIsLocked = false, deathHandled = false;
     [System.NonSerialized] public bool isDead = false;
-    [System.NonSerialized] public int currentDamage, currentHealth, currentForce;
+    [System.NonSerialized] public int currentDamage, currentHealth, currentForce, score = 0;
     public bool canParry { get; private set; }
     public bool isBlocking { get; private set; }
     public int damage = 3;
-    private int score = 0;
     Rigidbody2D rb;
     Animator an;
     GameManager gameManager;
