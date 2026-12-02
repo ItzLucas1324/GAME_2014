@@ -9956,6 +9956,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8330106605948968770, guid: d5b70988ceeff9646a9f6cfc2127ed7e, type: 3}
+      propertyPath: exitDoor
+      value: 
+      objectReference: {fileID: 1832493288}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12252,6 +12256,7 @@ GameObject:
   - component: {fileID: 920196605}
   - component: {fileID: 920196604}
   - component: {fileID: 920196603}
+  - component: {fileID: 920196607}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -12360,6 +12365,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &920196607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920196602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseListener
+  ApplyAfter: 2
+  ChannelMask: 1
+  Gain: 1
+  Use2DDistance: 0
+  UseCameraSpace: 1
+  SignalCombinationMode: 0
+  ReactionSettings:
+    m_SecondaryNoise: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    Duration: 1
+    m_NoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!1001 &944608055
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15906,6 +15935,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1821118836}
   m_CullTransparentMesh: 1
+--- !u!1 &1832493288 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1317929235201764253, guid: 3c0dfa25325a2ce44b03d0adb1a42289, type: 3}
+  m_PrefabInstance: {fileID: 1596331738}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1881048831
 GameObject:
   m_ObjectHideFlags: 0

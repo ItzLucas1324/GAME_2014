@@ -433,6 +433,10 @@ public class PlayerController : MonoBehaviour
     public void SetScore(int amount)
     {
         score += amount;
+
+        if (score < 0)
+            score = 0;
+
         scoreText.text = "Score: " + score;
     }
 
@@ -443,6 +447,7 @@ public class PlayerController : MonoBehaviour
 
         currentHealth -= amount;
         healthBar.value = currentHealth;
+        SetScore(-1);
         impulseSource.GenerateImpulse();
 
         if (currentHealth <= 0)
