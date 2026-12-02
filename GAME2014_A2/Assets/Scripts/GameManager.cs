@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
         player = FindAnyObjectByType<PlayerController>();
         generator = FindAnyObjectByType<GeneratorOneScript>();
         currentScene = SceneManager.GetActiveScene();
+        PlayMusic();
     }
 
     void Update()
@@ -39,6 +40,23 @@ public class GameManager : MonoBehaviour
         }
 
         EnemiesRemaining();
+    }
+
+    private void PlayMusic()
+    {
+        if (currentScene == SceneManager.GetSceneByName("Level1"))
+        {
+            if (SoundManager.Instance != null)
+                SoundManager.Instance.PlayMusic("Star Wars Ingamebattle01");
+        }
+        else if (currentScene == SceneManager.GetSceneByName("Level2"))
+        {
+
+        }
+        else if (currentScene == SceneManager.GetSceneByName("Level3"))
+        {
+
+        }
     }
 
     public void UnlockExit()

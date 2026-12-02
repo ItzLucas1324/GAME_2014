@@ -11,6 +11,8 @@ public class MainMenuScript : MonoBehaviour
 
     void Start()
     {
+        SoundManager.Instance.PlayMusic("Star Wars - The Force Unleashed");
+
         instructionsPlayer.SetActive(false);
         instructionsPlatform.SetActive(false);
     }
@@ -23,6 +25,11 @@ public class MainMenuScript : MonoBehaviour
     public void OpenLevelTwo()
     {
         SceneManager.LoadScene("Level2");
+    }
+
+    public void OpenLevelThree()
+    {
+        SceneManager.LoadScene("Level3");
     }
 
     public void CloseHowToPlay()
