@@ -8,11 +8,13 @@ public class GeneratorOneScript : MonoBehaviour
     GameObject explosionInst;
     GameManager gameManager;
     Animator an;
+    Canvas canvas;
     [System.NonSerialized] public bool generatorDestroyed = false;
 
     private void Start()
     {
         an = GetComponent<Animator>();
+        canvas = GetComponentInChildren<Canvas>();
         gameManager = FindAnyObjectByType<GameManager>();
     }
 
@@ -30,6 +32,7 @@ public class GeneratorOneScript : MonoBehaviour
                 generatorDestroyed = true;
                 gameManager.exitUnlocked = generatorDestroyed;
 
+                canvas.enabled = false;
                 explosionInst = Instantiate(explosion, transform.position, Quaternion.identity);
                 Animator expAnimator = explosionInst.GetComponent<Animator>();
                 float expLength = expAnimator.runtimeAnimatorController.animationClips[0].length;

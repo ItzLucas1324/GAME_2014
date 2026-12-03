@@ -499,6 +499,13 @@ public class PlayerController : MonoBehaviour
 
         if (currentHealth <= 0)
         {
+            int chance = Random.Range(0, 11);
+            if (chance <= 2)
+            {
+                if (SoundManager.Instance != null)
+                    SoundManager.Instance.PlaySound("CloneLaugh");
+            }
+
             Died();
         }
     }

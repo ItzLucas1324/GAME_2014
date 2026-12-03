@@ -95,7 +95,7 @@ public class EnemyAI : MonoBehaviour
 
         wasGrounded = isGrounded;
 
-        bool isHit = hitTimer > 0 || inForcePull || inEnemyFall;
+        bool isHit = hitTimer > 0 || inForcePull || inForcePush || inEnemyFall;
 
         float target = player.transform.position.x - transform.position.x;
 
