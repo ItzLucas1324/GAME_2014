@@ -4,10 +4,11 @@ using UnityEngine.UI;
 
 public class MainMenuScript : MonoBehaviour
 {
-    [SerializeField] GameObject howToPlayParent, instructionsPlayer, instructionsPlatform, healthPickup, forceMeterPickup;
+    [SerializeField] GameObject howToPlayParent, instructionsPlayer, instructionsPlatform, healthPickup, forceMeterPickup, generator, exitDoor;
     [SerializeField] GameObject[] helpScreens;
     [SerializeField] Button previousButton, nextButton;
     [SerializeField] Slider masterSlider, musicSlider, sfxSlider;
+    Animator anDoor;
     private int currentHelpScreen = 0;
 
     void Start()
@@ -21,6 +22,8 @@ public class MainMenuScript : MonoBehaviour
         {
             Debug.LogError("SoundManager can not be found!");
         }
+
+        anDoor = exitDoor.GetComponent<Animator>();
 
         masterSlider.SetValueWithoutNotify(SoundManager.Instance.MasterVolume);
         sfxSlider.SetValueWithoutNotify(SoundManager.Instance.SfxVolume);
@@ -91,11 +94,21 @@ public class MainMenuScript : MonoBehaviour
         previousButton.interactable = currentHelpScreen > 0;
         nextButton.interactable = currentHelpScreen < helpScreens.Length - 1;
 
+        bool isSecondLastScreen = currentHelpScreen == helpScreens.Length - 2;
         bool isLastScreen = currentHelpScreen == helpScreens.Length - 1;
-        instructionsPlayer.SetActive(!isLastScreen);
-        instructionsPlatform.SetActive(!isLastScreen);
-        healthPickup.SetActive(isLastScreen);
-        forceMeterPickup.SetActive(isLastScreen);
+
+        instructionsPlayer.SetActive(!isSecondLastScreen && !isLastScreen);
+        instructionsPlatform.SetActive(!isSecondLastScreen && !isLastScreen);
+
+        healthPickup.SetActive(isSecondLastScreen);
+        forceMeterPickup.SetActive(isSecondLastScreen);
+
+        generator.SetActive(isLastScreen);
+        exitDoor.SetActive(isLastScreen);
+        if (isLastScreen)
+        {
+            anDoor.Play("DoorDemoLoop");
+        }
     }
 
     public void OnMasterChanged(float value)

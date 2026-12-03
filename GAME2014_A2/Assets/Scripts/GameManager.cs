@@ -131,6 +131,9 @@ public class GameManager : MonoBehaviour
         if (isPaused)
         {
             Time.timeScale = 0;
+
+            if (SoundManager.Instance != null)
+                SoundManager.Instance.PlaySound("r2_pause");
         }
 
         gameUI.SetActive(!isPaused);
