@@ -4,6 +4,7 @@ public class EnemyProjectileScript : MonoBehaviour
 {
     [SerializeField] private float speed = 8.0f, lifetime = 5f;
     [SerializeField] private int damage = 1;
+    [SerializeField] string[] deflectSounds;
     private float direction;
     private bool isDeflected = false;
     Rigidbody2D rb;
@@ -52,6 +53,7 @@ public class EnemyProjectileScript : MonoBehaviour
 
                 if (inFront && player.canParry)
                 {
+                    PlayDeflectSound();
                     direction = -direction;
                     isDeflected = true;
                     gameObject.tag = "Untagged";
@@ -59,6 +61,7 @@ public class EnemyProjectileScript : MonoBehaviour
                 }
                 else if (inFront && player.isBlocking)
                 {
+                    PlayDeflectSound();
                     Destroy(gameObject);
                 }
                 else
@@ -74,7 +77,15 @@ public class EnemyProjectileScript : MonoBehaviour
             if (enemy != null)
             {
                 enemy.TakeDamage(damage);
-                Destroy(gameObject);            }
+                Destroy(gameObject);            
+            }
         }
+    }
+
+    private void PlayDeflectSound()
+    {
+        int index = Random.Range(0, deflectSounds.Length);
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlaySound(deflectSounds[index], true);
     }
 }

@@ -101,7 +101,7 @@ public class SoundManager : MonoBehaviour
         }
     }
 
-    public void PlayMusic(string soundKey)
+    public void PlayMusic(string soundKey, bool looping = true)
     {
         if (!musicDictionary.TryGetValue(soundKey, out SoundEntry entry))
         {
@@ -115,7 +115,7 @@ public class SoundManager : MonoBehaviour
         ApplyMusicVolume();
 
         musicSource.clip = entry.clip;
-        musicSource.loop = true;
+        musicSource.loop = looping;
         musicSource.Play();
     }
 
@@ -183,15 +183,15 @@ public class SoundManager : MonoBehaviour
 
     private void ApplySfxVolume()
     {
-        float v = sfxVolume * masterVolume;
-        sfxSource.volume = v;
-        sfxPitchSource.volume = v;
+        float value = sfxVolume * masterVolume;
+        sfxSource.volume = value;
+        sfxPitchSource.volume = value;
     }
 
     private void ApplyMusicVolume()
     {
-        float v = musicVolume * masterVolume;
-        musicSource.volume = v * musicTrackVolume;
-        musicLoopSource.volume = v * musicLoopTrackVolume;
+        float value = musicVolume * masterVolume;
+        musicSource.volume = value * musicTrackVolume;
+        musicLoopSource.volume = value * musicLoopTrackVolume;
     }
 }

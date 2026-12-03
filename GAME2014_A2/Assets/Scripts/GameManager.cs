@@ -1,3 +1,4 @@
+using NUnit.Framework.Constraints;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -44,18 +45,20 @@ public class GameManager : MonoBehaviour
 
     private void PlayMusic()
     {
-        if (currentScene == SceneManager.GetSceneByName("Level1"))
+        if (SoundManager.Instance != null)
         {
-            if (SoundManager.Instance != null)
-                SoundManager.Instance.PlayMusic("Star Wars Ingamebattle01");
-        }
-        else if (currentScene == SceneManager.GetSceneByName("Level2"))
-        {
-
-        }
-        else if (currentScene == SceneManager.GetSceneByName("Level3"))
-        {
-
+            switch (currentScene.name)
+            {
+                case "Level1":
+                    SoundManager.Instance.PlayMusic("Star Wars Ingamebattle01");
+                    break;
+                case "Level2":
+                    SoundManager.Instance.PlayMusic("Star Wars Elevbattle01");
+                    break;
+                case "Level3":
+                    SoundManager.Instance.PlayMusic("Star Wars Bridgebattle01");
+                    break;
+            }
         }
     }
 
@@ -111,6 +114,9 @@ public class GameManager : MonoBehaviour
         gameUI.SetActive(false);
         scoreText.text = "Final Score: " + player.score;
         levelCompleteParent.SetActive(true);
+
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlayMusic("Star Wars the Clone Wars", false);
     }
 
     public void GameOver()

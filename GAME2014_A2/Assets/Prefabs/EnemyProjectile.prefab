@@ -114,6 +114,13 @@ MonoBehaviour:
   speed: 12
   lifetime: 5
   damage: 1
+  deflectSounds:
+  - Lightsaber-deflect-1
+  - Lightsaber-deflect-2
+  - Lightsaber-deflect-3
+  - Lightsaber-deflect-4
+  - Lightsaber-deflect-5
+  - Lightsaber-deflect-6
 --- !u!1 &9166765942152875820
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,6 +3,7 @@ using UnityEngine;
 public class InstructionsPlayerScript : MonoBehaviour
 {
     [SerializeField] private float jumpForce = 5.0f, doubleTapWindow = 0.3f, backAttackWindow = 0.25f, upAttackWindow = 0.25f, backFlipWindow = 0.25f;
+    [SerializeField] string[] swingSounds;
     private float lastTapTime = -1f, lastTapDirection = 1f, lastBackTapTime = -1f, prevMoveX = 0f, lastUpTapTime = -1f, prevMoveY = 0f;
     private bool jumpPressed = false, attackPressed = false, airAttackPressed = false, isGrounded, isSprinting = false,
         isBlocking = false, blockHeld = false, forceHeld = false, isUsingForce = false, isBackFlipping = false;
@@ -209,6 +210,15 @@ public class InstructionsPlayerScript : MonoBehaviour
     public void Attack()
     {
         attackPressed = true;
+    }
+
+    public void PlaySwingSounds()
+    {
+        if (SoundManager.Instance != null)
+        {
+            int index = Random.Range(0, swingSounds.Length);
+            SoundManager.Instance.PlaySound(swingSounds[index]);
+        }
     }
 
     public void StartBlock()

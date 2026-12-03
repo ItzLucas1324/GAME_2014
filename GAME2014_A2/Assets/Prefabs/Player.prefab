@@ -422,6 +422,9 @@ MonoBehaviour:
   forceMeter: {fileID: 0}
   backAttackColliderPos: {x: -0.429, y: 0}
   scoreText: {fileID: 0}
+  swingSounds:
+  - short-swing-lightsaber
+  - short-2-lightsaber
   damage: 3
 --- !u!114 &-4875633143564747555
 MonoBehaviour:

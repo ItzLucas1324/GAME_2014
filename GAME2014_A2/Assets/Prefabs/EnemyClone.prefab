@@ -192,6 +192,9 @@ MonoBehaviour:
   healthPickup: {fileID: 242902161693157887, guid: 1b7dff6485d97cf4686267f0abbf031c, type: 3}
   forcePickup: {fileID: 134599979757101732, guid: 4d3654d95a048b5469629da2d2754566, type: 3}
   projectileSpawn: {fileID: 2367285371117958741}
+  lightsaberImpactSounds:
+  - Lightsaber-impact-1
+  - Lightsaber-impact-2
 --- !u!95 &5895112218707737552
 Animator:
   serializedVersion: 7

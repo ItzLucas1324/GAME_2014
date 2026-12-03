@@ -8,6 +8,7 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] GameObject projectilePrefab, meleeHitBox, healthPickup, forcePickup;
     [SerializeField] Transform projectileSpawn;
+    [SerializeField] string[] lightsaberImpactSounds;
     private float direction = 1f, stopTimer, shootTimer, hitTimer, meleeTimer;
     private int currentHealth;
     private bool isPlayerInSight = false, wasGrounded = true, isDead = false;
@@ -177,6 +178,10 @@ public class EnemyAI : MonoBehaviour
 
         if (collision.gameObject.CompareTag("PlayerAttack"))
         {
+            int index = Random.Range(0, lightsaberImpactSounds.Length);
+            if (SoundManager.Instance != null)
+                SoundManager.Instance.PlaySound(lightsaberImpactSounds[index], true);
+
             meleeHitBox.SetActive(false);
             hitTimer = hitStunTime;
             TakeDamage(player.currentDamage);

@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] Slider healthBar, forceMeter;
     [SerializeField] Vector2 backAttackColliderPos;
     [SerializeField] TMP_Text scoreText;
+    [SerializeField] string[] swingSounds;
     private float lastTapTime = -1f, lastTapDirection = 1f, lastBackTapTime = -1f, prevMoveX = 0f,
         lastUpTapTime = -1f, prevMoveY = 0f, speed, parryTimer, autoRunDirection = 0f;
     private Vector2 movement;
@@ -170,6 +171,10 @@ public class PlayerController : MonoBehaviour
                     else
                     {
                         an.Play("PlayerForcePull");
+
+                        if (SoundManager.Instance != null)
+                            SoundManager.Instance.PlaySound("ForcePull");
+
                         forceScript.SetForceMode(ForceScript.ForceMode.ForcePull);
                         currentForce -= cost;
                     }
@@ -470,11 +475,22 @@ public class PlayerController : MonoBehaviour
     private void GameOverScreen()
     {
         gameManager.GameOver();
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlayMusic("Star Wars Ui Deathstinger", false);
     }
 
     public void Attack()
     {
         attackPressed = true;
+    }
+
+    public void PlaySwingSounds()
+    {
+        if (SoundManager.Instance != null)
+        {
+            int index = Random.Range(0, swingSounds.Length);
+            SoundManager.Instance.PlaySound(swingSounds[index]);
+        }
     }
 
     public void EnableAttackCollider()
