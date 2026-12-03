@@ -12,7 +12,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] Slider healthBar, forceMeter;
     [SerializeField] Vector2 backAttackColliderPos;
     [SerializeField] TMP_Text scoreText;
-    [SerializeField] string[] swingSounds;
+    [SerializeField] string[] swingSounds, damageGrunts;
     private float lastTapTime = -1f, lastTapDirection = 1f, lastBackTapTime = -1f, prevMoveX = 0f,
         lastUpTapTime = -1f, prevMoveY = 0f, speed, parryTimer, autoRunDirection = 0f;
     private Vector2 movement;
@@ -163,8 +163,11 @@ public class PlayerController : MonoBehaviour
 
                     if (Mathf.Sign(moveX) == Mathf.Sign(transform.right.x))
                     {
-
                         an.Play("PlayerForcePush");
+
+                        if (SoundManager.Instance != null)
+                            SoundManager.Instance.PlaySound("ForcePush");
+
                         forceScript.SetForceMode(ForceScript.ForceMode.ForcePush);
                         currentForce -= cost;
                     }
@@ -190,6 +193,10 @@ public class PlayerController : MonoBehaviour
                         cost = 4;
                         if (currentForce < cost) return;
                         an.Play("PlayerForceLightning");
+
+                        if (SoundManager.Instance != null)
+                            SoundManager.Instance.PlaySound("ForceLightning");
+
                         forceScript.SetForceMode(ForceScript.ForceMode.ForceLightning);
                         currentForce -= cost;
                     }
@@ -349,6 +356,9 @@ public class PlayerController : MonoBehaviour
 
         jumpPressed = true;
         an.SetBool("IsJumping", true);
+
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlaySound("ForceJump");
     }
 
     public void LockControls()
@@ -404,6 +414,19 @@ public class PlayerController : MonoBehaviour
             TakeDamage(1);
         }
 
+        if (collision.gameObject.CompareTag("EnemyMelee"))
+        {
+            if (inFront && isBlocking)
+            {
+                if (SoundManager.Instance != null)
+                    SoundManager.Instance.PlaySound("LightsaberBlock", true);
+
+                return;
+            }
+
+            TakeDamage(1);
+        }
+
         if (collision.CompareTag("Health"))
         {
             if (currentHealth == maxHealth)
@@ -450,6 +473,13 @@ public class PlayerController : MonoBehaviour
         if (isDead || controlIsLocked)
             return;
 
+        int index = Random.Range(0, damageGrunts.Length);
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlaySound(damageGrunts[index]);
+            SoundManager.Instance.PlaySound("PunchImpact");
+        }
+
         currentHealth -= amount;
         healthBar.value = currentHealth;
         SetScore(-1);
@@ -470,6 +500,9 @@ public class PlayerController : MonoBehaviour
         an.SetBool("IsSprinting", false);
         an.SetBool("IsBlocking", false);
         an.SetBool("IsUsingForce", false);
+
+        DisableAttackCollider();
+        DisableForceCollider();
     }
 
     private void GameOverScreen()

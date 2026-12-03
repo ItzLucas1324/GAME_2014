@@ -8,7 +8,7 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] GameObject projectilePrefab, meleeHitBox, healthPickup, forcePickup;
     [SerializeField] Transform projectileSpawn;
-    [SerializeField] string[] lightsaberImpactSounds;
+    [SerializeField] string[] lightsaberImpactSounds, shootingSounds, deathSounds;
     private float direction = 1f, stopTimer, shootTimer, hitTimer, meleeTimer;
     private int currentHealth;
     private bool isPlayerInSight = false, wasGrounded = true, isDead = false;
@@ -49,6 +49,15 @@ public class EnemyAI : MonoBehaviour
     {
         if (isDead)
             return;
+
+        if (player.isDead)
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            an.SetBool("IsShooting", false);
+            an.SetBool("IsWalking", false);
+            meleeHitBox.SetActive(false);
+            return;
+        }
 
         if (hitTimer > 0)
         {
@@ -239,6 +248,9 @@ public class EnemyAI : MonoBehaviour
 
     public void Shoot()
     {
+        if (player.isDead)
+            return;
+
         GameObject projectileInst = Instantiate(projectilePrefab, projectileSpawn.transform.position, Quaternion.identity);
         projectileInst.GetComponent<EnemyProjectileScript>().Init(direction);
     }
@@ -262,6 +274,13 @@ public class EnemyAI : MonoBehaviour
         }
 
         StartCoroutine(FadeOut());
+    }
+
+    public void PlayDeathSounds()
+    {
+        int index = Random.Range(0, deathSounds.Length);
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlaySound(deathSounds[index]);
     }
 
     private IEnumerator FadeOut()
@@ -288,5 +307,12 @@ public class EnemyAI : MonoBehaviour
     public void DisableMeleeCollider()
     {
         meleeHitBox.SetActive(false);
+    }
+
+    public void PlayShootingSound()
+    {
+        int index = Random.Range(0, shootingSounds.Length);
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlaySound(shootingSounds[index]);
     }
 }

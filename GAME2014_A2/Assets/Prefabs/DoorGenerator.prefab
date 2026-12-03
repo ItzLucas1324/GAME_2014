@@ -179,6 +179,9 @@ MonoBehaviour:
   exitDoor: {fileID: 0}
   explosion: {fileID: 8683046190255901762, guid: e8049f551562a3147ae29e19c28980c5, type: 3}
   generatorHealth: 4
+  lightsaberImpactSounds:
+  - Lightsaber-impact-1
+  - Lightsaber-impact-2
 --- !u!1 &5499738017404069571
 GameObject:
   m_ObjectHideFlags: 0

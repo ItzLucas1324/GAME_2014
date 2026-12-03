@@ -425,6 +425,10 @@ MonoBehaviour:
   swingSounds:
   - short-swing-lightsaber
   - short-2-lightsaber
+  damageGrunts:
+  - MaleDamageGrunt1
+  - MaleDamageGrunt2
+  - MaleDamageGrunt3
   damage: 3
 --- !u!114 &-4875633143564747555
 MonoBehaviour:

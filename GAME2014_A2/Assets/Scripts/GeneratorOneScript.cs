@@ -4,6 +4,7 @@ public class GeneratorOneScript : MonoBehaviour
 {
     [SerializeField] GameObject exitDoor, explosion;
     [SerializeField] private int generatorHealth = 4;
+    [SerializeField] string[] lightsaberImpactSounds;
     GameObject explosionInst;
     GameManager gameManager;
     Animator an;
@@ -33,8 +34,16 @@ public class GeneratorOneScript : MonoBehaviour
                 Animator expAnimator = explosionInst.GetComponent<Animator>();
                 float expLength = expAnimator.runtimeAnimatorController.animationClips[0].length;
                 Destroy(explosionInst, expLength);
-                
+                if (SoundManager.Instance != null)
+                    SoundManager.Instance.PlaySound("explodemini");
+
                 an.SetBool("IsDestroyed", generatorDestroyed);
+            }
+            else
+            {
+                int index = Random.Range(0, lightsaberImpactSounds.Length);
+                if (SoundManager.Instance != null)
+                    SoundManager.Instance.PlaySound(lightsaberImpactSounds[index], true);
             }
         }
     }

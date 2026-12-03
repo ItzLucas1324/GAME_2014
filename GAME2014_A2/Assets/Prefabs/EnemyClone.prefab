@@ -195,6 +195,13 @@ MonoBehaviour:
   lightsaberImpactSounds:
   - Lightsaber-impact-1
   - Lightsaber-impact-2
+  shootingSounds:
+  - CloneFire1
+  - CloneFire2
+  deathSounds:
+  - CloneDeath1
+  - CloneDeath2
+  - CloneDeath3
 --- !u!95 &5895112218707737552
 Animator:
   serializedVersion: 7
@@ -260,7 +267,7 @@ GameObject:
   - component: {fileID: 6506061469682306130}
   m_Layer: 8
   m_Name: MeleeHitBox
-  m_TagString: EnemyBullet
+  m_TagString: EnemyMelee
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

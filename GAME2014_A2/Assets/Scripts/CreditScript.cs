@@ -32,6 +32,9 @@ public class CreditScript : MonoBehaviour
         {
             pickup.canBump = false;
 
+            if (SoundManager.Instance != null)
+                SoundManager.Instance.PlaySound("ultrakill-coin-toss");
+
             float facing = Mathf.Sign(collision.transform.right.x);
 
             if (facing < 0)

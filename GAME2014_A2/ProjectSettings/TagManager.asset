@@ -12,6 +12,7 @@ TagManager:
   - Health
   - Force
   - Credit
+  - EnemyMelee
   layers:
   - Default
   - TransparentFX
