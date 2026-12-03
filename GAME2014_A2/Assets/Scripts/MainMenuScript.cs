@@ -7,6 +7,7 @@ public class MainMenuScript : MonoBehaviour
     [SerializeField] GameObject howToPlayParent, instructionsPlayer, instructionsPlatform, healthPickup, forceMeterPickup;
     [SerializeField] GameObject[] helpScreens;
     [SerializeField] Button previousButton, nextButton;
+    [SerializeField] Slider masterSlider, musicSlider, sfxSlider;
     private int currentHelpScreen = 0;
 
     void Start()
@@ -15,6 +16,19 @@ public class MainMenuScript : MonoBehaviour
 
         instructionsPlayer.SetActive(false);
         instructionsPlatform.SetActive(false);
+
+        if (SoundManager.Instance == null)
+        {
+            Debug.LogError("SoundManager can not be found!");
+        }
+
+        masterSlider.SetValueWithoutNotify(SoundManager.Instance.MasterVolume);
+        sfxSlider.SetValueWithoutNotify(SoundManager.Instance.SfxVolume);
+        musicSlider.SetValueWithoutNotify(SoundManager.Instance.MusicVolume);
+
+        masterSlider.onValueChanged.AddListener(OnMasterChanged);
+        sfxSlider.onValueChanged.AddListener(OnSfxChanged);
+        musicSlider.onValueChanged.AddListener(OnMusicChanged);
     }
 
     public void OpenLevelOne()
@@ -82,5 +96,29 @@ public class MainMenuScript : MonoBehaviour
         instructionsPlatform.SetActive(!isLastScreen);
         healthPickup.SetActive(isLastScreen);
         forceMeterPickup.SetActive(isLastScreen);
+    }
+
+    public void OnMasterChanged(float value)
+    {
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.SetVolumeMaster(value);
+        }
+    }
+
+    public void OnSfxChanged(float value)
+    {
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.SetVolumeSFX(value);
+        }
+    }
+
+    public void OnMusicChanged(float value)
+    {
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.SetVolumeMusic(value);
+        }
     }
 }

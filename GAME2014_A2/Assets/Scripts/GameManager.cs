@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    [SerializeField] GameObject gameUI, gameOverParent, levelCompleteParent;
+    [SerializeField] GameObject gameUI, gameOverParent, levelCompleteParent, pauseMenuUI;
     [SerializeField] Transform victoryPoint, exitDoor;
     [SerializeField] Collider2D enemyZone;
     [SerializeField] TMP_Text scoreText, loseScoreText;
@@ -15,7 +15,7 @@ public class GameManager : MonoBehaviour
     PlayerController player;
     GeneratorOneScript generator;
     [System.NonSerialized] public bool exitUnlocked = false;
-    private bool victoryStarted = false;
+    private bool victoryStarted = false, isPaused = false;
     Scene currentScene;
 
     void Start()
@@ -122,6 +122,21 @@ public class GameManager : MonoBehaviour
             SoundManager.Instance.PlayMusic("Star Wars the Clone Wars", false);
     }
 
+    public void PauseGame()
+    {
+        isPaused = !isPaused;
+
+        Time.timeScale = 1;
+
+        if (isPaused)
+        {
+            Time.timeScale = 0;
+        }
+
+        gameUI.SetActive(!isPaused);
+        pauseMenuUI.SetActive(isPaused);
+    }
+
     public void GameOver()
     {
         gameUI.SetActive(false);
@@ -141,6 +156,9 @@ public class GameManager : MonoBehaviour
 
     public void BackToMainMenu()
     {
+        if (Time.timeScale == 0)
+            Time.timeScale = 1;
+        
         SceneManager.LoadScene("MainMenuScene");
     }
 }
