@@ -73,6 +73,9 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(victoryPauseTime);
 
         exitDoor.GetComponent<Animator>().Play("ExitDoorOpen");
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlaySound("blast-door");
+
         yield return new WaitForSeconds(0.6f);
         player.PlayerVictory();
         yield return new WaitForSeconds(victoryAnimTime);

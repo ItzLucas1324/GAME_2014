@@ -87,15 +87,24 @@ public class InstructionsPlayerScript : MonoBehaviour
                     if (Mathf.Sign(moveX) == Mathf.Sign(transform.right.x))
                     {
                         an.Play("PlayerForcePush");
+
+                        if (SoundManager.Instance != null)
+                            SoundManager.Instance.PlaySound("ForcePush");
                     }
                     else
                     {
                         an.Play("PlayerForcePull");
+
+                        if (SoundManager.Instance != null)
+                            SoundManager.Instance.PlaySound("ForcePull");
                     }
                 }
                 else if (moveY > 0 && prevMoveY <= 0)
                 {
                     an.Play("PlayerForceLightning");
+
+                    if (SoundManager.Instance != null)
+                        SoundManager.Instance.PlaySound("ForceLightning");
                 }
             }
 
@@ -205,6 +214,9 @@ public class InstructionsPlayerScript : MonoBehaviour
 
         jumpPressed = true;
         an.SetBool("IsJumping", true);
+
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlaySound("ForceJump");
     }
 
     public void Attack()

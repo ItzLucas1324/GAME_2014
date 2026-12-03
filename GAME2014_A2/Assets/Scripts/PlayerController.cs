@@ -384,6 +384,12 @@ public class PlayerController : MonoBehaviour
         an.Play("PlayerVictory");
     }
 
+    public void PlayVictorySound()
+    {
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlaySound("ya");
+    }
+
     public void AutoRun(float direction)
     {
         autoRunDirection = direction;
@@ -432,6 +438,9 @@ public class PlayerController : MonoBehaviour
             if (currentHealth == maxHealth)
                 return;
 
+            if (SoundManager.Instance != null)
+                SoundManager.Instance.PlaySound("lego-star-wars-heart-sound");
+
             currentHealth += 3;
 
             if (currentHealth >= maxHealth)
@@ -446,6 +455,9 @@ public class PlayerController : MonoBehaviour
         {
             if (currentForce == maxForce)
                 return;
+
+            if (SoundManager.Instance != null)
+                SoundManager.Instance.PlaySound("power-up-sfx");
 
             currentForce += 3;
 
