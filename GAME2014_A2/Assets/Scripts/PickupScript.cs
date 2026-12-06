@@ -8,7 +8,7 @@ public class PickupScript : MonoBehaviour
 
     void Start()
     {
-        startPos = transform.position;
+        startPos = transform.localPosition;
     }
 
     void Update()
@@ -17,6 +17,6 @@ public class PickupScript : MonoBehaviour
             return;
 
         float newYPos = startPos.y + Mathf.Sin(Time.time * bobSpeed) * bobHeight;
-        transform.position = new Vector2(transform.position.x, newYPos);
+        transform.localPosition = new Vector2(transform.localPosition.x, newYPos);
     }
 }

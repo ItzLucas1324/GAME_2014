@@ -325,6 +325,11 @@ public class PlayerController : MonoBehaviour
 
         rb.linearVelocity = new Vector2(movement.x * speed, rb.linearVelocity.y);
 
+        if (isGrounded && !an.GetBool("IsJumping") && rb.linearVelocity.y > 0f)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+        }
+
         if (jumpPressed)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
