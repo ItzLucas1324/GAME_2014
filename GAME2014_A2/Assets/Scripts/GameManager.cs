@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    [SerializeField] GameObject gameUI, gameOverParent, levelCompleteParent, pauseMenuUI;
+    [SerializeField] GameObject gameUI, gameOverParent, levelCompleteParent, pauseMenuUI, fadeEffect;
     [SerializeField] Transform victoryPoint, exitDoor;
     [SerializeField] Collider2D enemyZone;
     [SerializeField] TMP_Text scoreText, loseScoreText;
@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        fadeEffect.SetActive(false);
         player = FindAnyObjectByType<PlayerController>();
         generator = FindAnyObjectByType<GeneratorOneScript>();
         currentScene = SceneManager.GetActiveScene();
@@ -90,7 +91,7 @@ public class GameManager : MonoBehaviour
 
         player.gameObject.SetActive(false);
         yield return new WaitForSeconds(0.5f);
-        LevelComplete();
+        StartCoroutine(LevelComplete());
     }
 
     public bool EnemiesRemaining()
@@ -112,14 +113,18 @@ public class GameManager : MonoBehaviour
         return false; 
     }
 
-    private void LevelComplete()
+    private IEnumerator LevelComplete()
     {
-        gameUI.SetActive(false);
-        scoreText.text = "Final Score: " + player.score;
-        levelCompleteParent.SetActive(true);
+        fadeEffect.SetActive(true);
 
         if (SoundManager.Instance != null)
             SoundManager.Instance.PlayMusic("Star Wars the Clone Wars", false);
+
+        yield return new WaitForSeconds(1.5f);
+
+        gameUI.SetActive(false);
+        scoreText.text = "Final Score: " + player.score;
+        levelCompleteParent.SetActive(true);
     }
 
     public void PauseGame()
