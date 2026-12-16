@@ -551,6 +551,7 @@ GameObject:
   - component: {fileID: 154784060}
   - component: {fileID: 154784059}
   - component: {fileID: 154784058}
+  - component: {fileID: 154784061}
   m_Layer: 5
   m_Name: QuitGameButton
   m_TagString: Untagged
@@ -672,6 +673,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 154784056}
   m_CullTransparentMesh: 1
+--- !u!114 &154784061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 154784056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &165543482
 GameObject:
   m_ObjectHideFlags: 0
@@ -1632,8 +1662,45 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1641828831068168, guid: fc57d97f3d02d954fb2ef7f56d585ce3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 321685795}
   m_SourcePrefab: {fileID: 100100000, guid: fc57d97f3d02d954fb2ef7f56d585ce3, type: 3}
+--- !u!1 &321685794 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1641828831068168, guid: fc57d97f3d02d954fb2ef7f56d585ce3, type: 3}
+  m_PrefabInstance: {fileID: 321685793}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &321685795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 321685794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &327418118
 GameObject:
   m_ObjectHideFlags: 0
@@ -2399,6 +2466,7 @@ GameObject:
   - component: {fileID: 473609336}
   - component: {fileID: 473609335}
   - component: {fileID: 473609334}
+  - component: {fileID: 473609337}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -2531,6 +2599,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 473609332}
   m_CullTransparentMesh: 1
+--- !u!114 &473609337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473609332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1001 &481508350
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2858,6 +2955,7 @@ GameObject:
   - component: {fileID: 526883286}
   - component: {fileID: 526883285}
   - component: {fileID: 526883284}
+  - component: {fileID: 526883287}
   m_Layer: 5
   m_Name: AttackButton
   m_TagString: Untagged
@@ -2979,6 +3077,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 526883282}
   m_CullTransparentMesh: 1
+--- !u!114 &526883287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 526883282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &540278562
 GameObject:
   m_ObjectHideFlags: 0
@@ -3461,6 +3588,7 @@ GameObject:
   - component: {fileID: 663004372}
   - component: {fileID: 663004371}
   - component: {fileID: 663004370}
+  - component: {fileID: 663004373}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -3594,6 +3722,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 663004368}
   m_CullTransparentMesh: 1
+--- !u!114 &663004373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 663004368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &663610741
 GameObject:
   m_ObjectHideFlags: 0
@@ -4166,6 +4323,7 @@ GameObject:
   - component: {fileID: 804588647}
   - component: {fileID: 804588646}
   - component: {fileID: 804588645}
+  - component: {fileID: 804588648}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -4287,6 +4445,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 804588643}
   m_CullTransparentMesh: 1
+--- !u!114 &804588648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804588643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &906520688
 GameObject:
   m_ObjectHideFlags: 0
@@ -4347,6 +4534,18 @@ MonoBehaviour:
         - m_Target: {fileID: 2012328952}
           m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
           m_MethodName: StartForce
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -34298,6 +34497,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
   - eventID: 3
     callback:
       m_PersistentCalls:
@@ -34609,6 +34820,7 @@ GameObject:
   - component: {fileID: 1331366350}
   - component: {fileID: 1331366349}
   - component: {fileID: 1331366348}
+  - component: {fileID: 1331366351}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -34730,6 +34942,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1331366346}
   m_CullTransparentMesh: 1
+--- !u!114 &1331366351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1331366346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1001 &1336432866
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35016,6 +35257,7 @@ GameObject:
   - component: {fileID: 1404421236}
   - component: {fileID: 1404421235}
   - component: {fileID: 1404421234}
+  - component: {fileID: 1404421237}
   m_Layer: 5
   m_Name: ResumeButton
   m_TagString: Untagged
@@ -35137,6 +35379,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1404421232}
   m_CullTransparentMesh: 1
+--- !u!114 &1404421237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1404421232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1409227274
 GameObject:
   m_ObjectHideFlags: 0
@@ -35149,6 +35420,7 @@ GameObject:
   - component: {fileID: 1409227278}
   - component: {fileID: 1409227277}
   - component: {fileID: 1409227276}
+  - component: {fileID: 1409227279}
   m_Layer: 5
   m_Name: PauseButton
   m_TagString: Untagged
@@ -35269,6 +35541,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1409227274}
   m_CullTransparentMesh: 1
+--- !u!114 &1409227279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1409227274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1441379898
 GameObject:
   m_ObjectHideFlags: 0
@@ -36660,6 +36961,7 @@ GameObject:
   - component: {fileID: 1738791009}
   - component: {fileID: 1738791008}
   - component: {fileID: 1738791007}
+  - component: {fileID: 1738791010}
   m_Layer: 5
   m_Name: RestartButton
   m_TagString: Untagged
@@ -36781,6 +37083,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1738791005}
   m_CullTransparentMesh: 1
+--- !u!114 &1738791010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1738791005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1739448122
 GameObject:
   m_ObjectHideFlags: 0
@@ -37368,6 +37699,7 @@ GameObject:
   - component: {fileID: 1833414461}
   - component: {fileID: 1833414460}
   - component: {fileID: 1833414459}
+  - component: {fileID: 1833414462}
   m_Layer: 5
   m_Name: NextLevelButton
   m_TagString: Untagged
@@ -37489,6 +37821,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1833414457}
   m_CullTransparentMesh: 1
+--- !u!114 &1833414462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833414457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1855116370
 GameObject:
   m_ObjectHideFlags: 0
@@ -37501,6 +37862,7 @@ GameObject:
   - component: {fileID: 1855116374}
   - component: {fileID: 1855116373}
   - component: {fileID: 1855116372}
+  - component: {fileID: 1855116375}
   m_Layer: 5
   m_Name: JumpButton
   m_TagString: Untagged
@@ -37622,6 +37984,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1855116370}
   m_CullTransparentMesh: 1
+--- !u!114 &1855116375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1855116370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1868106247
 GameObject:
   m_ObjectHideFlags: 0
@@ -38430,6 +38821,7 @@ GameObject:
   - component: {fileID: 2052580140}
   - component: {fileID: 2052580139}
   - component: {fileID: 2052580138}
+  - component: {fileID: 2052580141}
   m_Layer: 5
   m_Name: RestartButton
   m_TagString: Untagged
@@ -38551,6 +38943,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2052580136}
   m_CullTransparentMesh: 1
+--- !u!114 &2052580141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052580136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 97153162}
+          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+          m_MethodName: RunHapticFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1001 &2063238254
 PrefabInstance:
   m_ObjectHideFlags: 0

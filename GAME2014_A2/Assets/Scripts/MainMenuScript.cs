@@ -8,6 +8,7 @@ public class MainMenuScript : MonoBehaviour
     [SerializeField] GameObject[] helpScreens;
     [SerializeField] Button previousButton, nextButton;
     [SerializeField] Slider masterSlider, musicSlider, sfxSlider;
+    [SerializeField] Toggle hapticsToggle;
     Animator anDoor;
     private int currentHelpScreen = 0;
 
@@ -24,6 +25,9 @@ public class MainMenuScript : MonoBehaviour
         }
 
         anDoor = exitDoor.GetComponent<Animator>();
+
+        hapticsToggle.SetIsOnWithoutNotify(HapticFeedback.Instance.isHapticsEnabled);
+        hapticsToggle.onValueChanged.AddListener(HapticFeedback.Instance.SetHapticsEnabled);
 
         masterSlider.SetValueWithoutNotify(SoundManager.Instance.MasterVolume);
         sfxSlider.SetValueWithoutNotify(SoundManager.Instance.SfxVolume);
@@ -108,6 +112,14 @@ public class MainMenuScript : MonoBehaviour
         if (isLastScreen)
         {
             anDoor.Play("DoorDemoLoop");
+        }
+    }
+
+    public void RunHapticFeedback()
+    {
+        if (HapticFeedback.Instance != null)
+        {
+            HapticFeedback.Instance.PlayHapticFeedback();
         }
     }
 

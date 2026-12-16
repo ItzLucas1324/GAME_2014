@@ -3,9 +3,8 @@ using Solo.MOST_IN_ONE;
 
 public class HapticFeedback : MonoBehaviour
 {
-    private bool isHapticsEnabled = true;
+    public bool isHapticsEnabled { get; private set; } = true;
     public static HapticFeedback Instance;
-    private int savedHapticsInt;
 
     private void Awake()
     {
@@ -18,33 +17,14 @@ public class HapticFeedback : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        Initialize();
+        isHapticsEnabled = PlayerPrefs.GetInt("Haptics", 1) == 1;
     }
 
-    private void Initialize()
+    public void SetHapticsEnabled(bool enabled)
     {
-        savedHapticsInt = PlayerPrefs.GetInt("Haptics");
+        isHapticsEnabled = enabled;
 
-        LoadHapticFeedback();
-    }
-
-    public void LoadHapticFeedback()
-    {
-        if (savedHapticsInt == 1)
-        {
-            isHapticsEnabled = true;
-        }
-        else
-        {
-            isHapticsEnabled = false;
-        }
-    }
-
-    public void SaveHapticFeedback()
-    {
-        isHapticsEnabled = !isHapticsEnabled;
-
-        if (isHapticsEnabled)
+        if (enabled)
         {
             PlayerPrefs.SetInt("Haptics", 1);
         }
@@ -53,12 +33,16 @@ public class HapticFeedback : MonoBehaviour
             PlayerPrefs.SetInt("Haptics", 0);
         }
 
+        Debug.Log("Haptic Feedback set to " + isHapticsEnabled);
+
         PlayerPrefs.Save();
     }
 
     public void PlayHapticFeedback()
     {
         if (!isHapticsEnabled) return;
+
+        Debug.Log("Playing haptic feedback");
 
         MOST_HapticFeedback.Generate(MOST_HapticFeedback.HapticTypes.LightImpact);
     }

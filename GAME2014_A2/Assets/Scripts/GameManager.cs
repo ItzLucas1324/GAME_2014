@@ -169,4 +169,12 @@ public class GameManager : MonoBehaviour
         
         SceneManager.LoadScene("MainMenuScene");
     }
+
+    public void RunHapticFeedback()
+    {
+        if (HapticFeedback.Instance != null)
+        {
+            HapticFeedback.Instance.PlayHapticFeedback();
+        }
+    }
 }
