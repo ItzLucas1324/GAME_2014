@@ -1,7 +1,9 @@
+using Solo.MOST_IN_ONE;
 using TMPro;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.UI;
-using Unity.Cinemachine;
+using static Solo.MOST_IN_ONE.MOST_HapticFeedback;
 
 public class PlayerController : MonoBehaviour
 {
@@ -539,6 +541,7 @@ public class PlayerController : MonoBehaviour
     public void Attack()
     {
         attackPressed = true;
+        MOST_HapticFeedback.Generate(HapticTypes.LightImpact);
     }
 
     public void PlaySwingSounds()
