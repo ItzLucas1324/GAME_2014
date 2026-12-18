@@ -1,4 +1,3 @@
-using NUnit.Framework.Constraints;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -14,6 +13,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] float victoryTriggerDistance = 0.5f, victoryPauseTime, victoryAnimTime = 1.5f;
     PlayerController player;
     GeneratorOneScript generator;
+    WinSequence winSequence;
     [System.NonSerialized] public bool exitUnlocked = false;
     private bool victoryStarted = false, isPaused = false;
     Scene currentScene;
@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
         fadeEffect.SetActive(false);
         player = FindAnyObjectByType<PlayerController>();
         generator = FindAnyObjectByType<GeneratorOneScript>();
+        winSequence = FindAnyObjectByType<WinSequence>();
         currentScene = SceneManager.GetActiveScene();
         PlayMusic();
     }
@@ -91,7 +92,7 @@ public class GameManager : MonoBehaviour
 
         player.gameObject.SetActive(false);
         yield return new WaitForSeconds(0.5f);
-        StartCoroutine(LevelComplete());
+        LevelComplete();
     }
 
     public bool EnemiesRemaining()
@@ -113,18 +114,17 @@ public class GameManager : MonoBehaviour
         return false; 
     }
 
-    private IEnumerator LevelComplete()
+    private void LevelComplete()
     {
         fadeEffect.SetActive(true);
 
         if (SoundManager.Instance != null)
             SoundManager.Instance.PlayMusic("Star Wars the Clone Wars", false);
 
-        yield return new WaitForSeconds(1.5f);
-
         gameUI.SetActive(false);
         scoreText.text = "Final Score: " + player.score;
         levelCompleteParent.SetActive(true);
+        StartCoroutine(winSequence.EndSequence());
     }
 
     public void PauseGame()
